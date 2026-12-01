@@ -667,6 +667,122 @@ img {
 }
 
 /* ===========================
+   APPROACH PILLARS (full-bleed bg)
+   =========================== */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.section-pillars {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 128px 0;
+  /* Fallback shown while the image loads or if it is missing */
+  background: linear-gradient(135deg, #1a1033 0%, var(--bg) 55%, #062a33 100%);
+}
+
+.pillars-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.pillars-bg__img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Darkening + brand tint so text stays legible on any photo */
+.pillars-bg__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, var(--bg) 0%, rgba(8, 8, 15, 0) 18%, rgba(8, 8, 15, 0) 82%, var(--bg-alt) 100%),
+    linear-gradient(135deg, rgba(124, 58, 237, 0.45) 0%, rgba(8, 8, 15, 0.78) 50%, rgba(6, 182, 212, 0.35) 100%);
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.pillar {
+  padding: 36px 32px;
+  background: rgba(18, 18, 31, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.pillar:hover {
+  border-color: rgba(168, 85, 247, 0.45);
+  transform: translateY(-4px);
+}
+
+.pillar-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.pillar-number {
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.pillar-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-3);
+}
+
+.pillar-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+.pillar-body {
+  color: var(--text);
+  opacity: 0.85;
+  line-height: 1.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pillar,
+  .pillar:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ===========================
    RESPONSIVE
    =========================== */
 @media (max-width: 1024px) {
@@ -700,6 +816,15 @@ img {
   .split {
     grid-template-columns: 1fr;
     gap: 48px;
+  }
+
+  .section-pillars {
+    padding: 96px 0;
+  }
+
+  .pillars-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   .split__visual {
